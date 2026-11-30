@@ -47,7 +47,7 @@ export const api = {
   bootstrap: () => request('bootstrap'),
 
   saveSupplier: (supplier) => request('suppliers', { method: 'POST', body: supplier }),
-  deleteSupplier: (id) => request(`suppliers/${id}`, { method: 'DELETE' }),
+  deleteSupplier: (id) => request(`suppliers?id=${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
   saveProduct(product, imageFile) {
     const form = new FormData();
@@ -55,11 +55,11 @@ export const api = {
     if (imageFile) form.append('image', imageFile);
     return request('products', { method: 'POST', form });
   },
-  deleteProduct: (id) => request(`products/${id}`, { method: 'DELETE' }),
+  deleteProduct: (id) => request(`products?id=${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
-  adjustStock: (variantId, delta) => request(`variants/${variantId}/stock`, { method: 'POST', body: { delta } }),
+  adjustStock: (variantId, delta) => request(`variants?id=${encodeURIComponent(variantId)}&action=stock`, { method: 'POST', body: { delta } }),
 
   logOrder: (order) => request('orders', { method: 'POST', body: order }),
-  updateOrder: (id, payment_status) => request(`orders/${id}`, { method: 'PATCH', body: { payment_status } }),
-  cancelOrder: (id) => request(`orders/${id}`, { method: 'DELETE' }),
+  updateOrder: (id, payment_status) => request(`orders?id=${encodeURIComponent(id)}`, { method: 'PATCH', body: { payment_status } }),
+  cancelOrder: (id) => request(`orders?id=${encodeURIComponent(id)}`, { method: 'DELETE' }),
 };

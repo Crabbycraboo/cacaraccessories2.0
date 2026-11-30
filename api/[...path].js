@@ -251,8 +251,12 @@ async function handler(req) {
       return json({ error: 'Bad request' }, 400);
     }
 
-    const path = new URL(req.url).pathname.replace(/^[/]api[/]?/, '');
-    const [resource, id, sub] = path.split('/').filter(Boolean);
+    const url = new URL(req.url);
+    const path = url.pathname.replace(/^[/]api[/]?/, '');
+    const [resource, pathId, pathSub] = path.split('/').filter(Boolean);
+    // Ids travel in the query string (?id=...&action=...) so every route is a single path segment.
+    const id = pathId || url.searchParams.get('id');
+    const sub = pathSub || url.searchParams.get('action');
     const m = req.method;
 
     if (m === 'GET' && resource === 'bootstrap') return json(await bootstrap());
